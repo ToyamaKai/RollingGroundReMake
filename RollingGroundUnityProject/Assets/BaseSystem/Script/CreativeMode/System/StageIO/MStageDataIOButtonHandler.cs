@@ -16,8 +16,6 @@ public class MStageDataIOButtonHandler : MonoBehaviour, ISubMenu
     private void Start()
     {
         m_JSONConverter = new JSONConverter(
-            new StageExporter(GameObject.FindFirstObjectByType<MStageManager>()),
-            GameObject.FindFirstObjectByType<StageBlockManager>(),
             GameObject.FindFirstObjectByType<MStageBuilder>(),
             GameObject.FindFirstObjectByType<MStageBlockCleaner>()
         );      

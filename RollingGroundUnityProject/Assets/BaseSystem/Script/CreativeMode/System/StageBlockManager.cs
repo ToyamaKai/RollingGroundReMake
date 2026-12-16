@@ -3,9 +3,8 @@ using UnityEngine;
 
 /// <summary>
 /// ステージのブロックID・座標の管理スクリプト
-/// TODO 実装部と実処理を分ける
 /// </summary>
-public class StageBlockManager : MonoBehaviour
+public class StageBlockManager
 {
     Dictionary<Vector3Int, int>         m_blockTypeMap = new();
     Dictionary<Vector3Int, GameObject>  m_blockObjectMap = new();

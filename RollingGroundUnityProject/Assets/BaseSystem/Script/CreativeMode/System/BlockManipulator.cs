@@ -41,7 +41,7 @@ public class BlockManipulator : MonoBehaviour, IInputReceiver
 
     private void Start()
     {
-        m_stageBlockManager = GameObject.FindFirstObjectByType<StageBlockManager>();
+        m_stageBlockManager = new StageBlockManager();
         State();
     }
 

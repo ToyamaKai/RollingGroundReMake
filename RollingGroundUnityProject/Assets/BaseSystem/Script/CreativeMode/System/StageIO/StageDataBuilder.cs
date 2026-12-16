@@ -1,22 +1,19 @@
 ﻿using System.Collections.Generic;
-using UnityEditor.UI;
 using UnityEngine;
 
-public class StageExporter
+/// <summary>
+/// ステージデータを構築するクラス
+/// </summary>
+public class StageDataBuilder
 {
     private MStageManager m_stageManager;
 
-    public StageExporter(MStageManager mStageManager)
-    {
-        m_stageManager = mStageManager;
-    }
-
-
-    public StageData Export(Dictionary<Vector3Int, int> blocks)
+    public StageData Build(Dictionary<Vector3Int, int> blocks)
     {
         StageData stageData = new();
 
         // 各種データの入れ込み
+        m_stageManager = MStageManager.Instance;
         stageData.StageMetaData = m_stageManager.GetStageMetaData();
         stageData.StageSetting = m_stageManager.GetStageSettingData();
 

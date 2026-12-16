@@ -3,21 +3,21 @@ using System.IO;
 using Newtonsoft.Json;
 
 /// <summary>
-/// JSON変換スクリプト
+/// ステージデータをJSON形式で保存・読み込みするクラス(生クラス)
 /// </summary>
 public class JSONConverter
 {
-    StageExporter m_stageExporter;
-    StageBlockManager m_stageBlockManager; // Monobehaviourです
-    MStageBuilder m_stageBuilder;
-    MStageBlockCleaner m_stageBlockCleaner;
+    StageDataBuilder    m_stageExporter;
+    StageBlockManager   m_stageBlockManager;
+    MStageBuilder       m_stageBuilder;
+    MStageBlockCleaner  m_stageBlockCleaner;
 
     string path = Path.Combine(Application.dataPath, "StageData.json"); // JSONファイルの保存先パス
 
-    public JSONConverter(StageExporter stageExporter, StageBlockManager stageBlockManager, MStageBuilder stageBuilder, MStageBlockCleaner stageBlockCleaner)
+    public JSONConverter(MStageBuilder stageBuilder, MStageBlockCleaner stageBlockCleaner)
     {
-        m_stageExporter     = stageExporter;
-        m_stageBlockManager = stageBlockManager;
+        m_stageExporter     = new StageDataBuilder();
+        m_stageBlockManager = new StageBlockManager();
         m_stageBuilder      = stageBuilder;
         m_stageBlockCleaner = stageBlockCleaner;
     }
@@ -27,7 +27,7 @@ public class JSONConverter
     /// </summary>
     public void StageJSONConvert()
     {
-        StageData data = m_stageExporter.Export(m_stageBlockManager.GetBlockTypeMap());
+        StageData data = m_stageExporter.Build(m_stageBlockManager.GetBlockTypeMap());
         string json = JsonConvert.SerializeObject(data, Formatting.Indented);
         File.WriteAllText(path, json);
     }
